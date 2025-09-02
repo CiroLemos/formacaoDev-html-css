@@ -1,0 +1,24 @@
+<html>
+    <head>
+        <link rel="stylesheet" href="../css/estilo.css">
+    </head>
+    <body id="exercicio">
+        <div id="primeiro">#Primeiro</div>
+        <div id="segundo" class="destaque">#Segundo</div>
+        <div id="terceiro" metade>#Terceiro</div>
+        <div id="quarto" class="destaque">#Quarto</div>
+        <div id="quinto" class="ultimo">#Quinto</div>
+        <script>
+
+            function selecionarApenasUm(seletor) {
+                const elemento = document.querySelector(seletor)
+                console.log(elemento)
+            }
+
+            selecionarApenasUm('#primeiro')
+            selecionarApenasUm('.destaque')
+            selecionarApenasUm('.ultimo')
+            selecionarApenasUm('[metade]')
+        </script>
+    </body>
+</html>

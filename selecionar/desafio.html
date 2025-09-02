@@ -1,0 +1,38 @@
+<html>
+    <head>
+        <link rel="stylesheet" href="../css/estilo.css">
+    </head>
+    <body id="exercicio">
+        <p>Paragrafo #01</p>
+        <article>
+            <p>Paragrafo #02</p>
+        </article>
+        <p>Paragrafo #03</p>
+        <article>
+            <p>Paragrafo #04</p>
+        </article>
+        <article>
+            <p>Paragrafo #05</p>
+        </article>
+        <script>
+            //O paragrafo que estão fora da tag article
+            // add o texto  [Fora] no inicio do conteúdo
+            // Add a classe destaque
+
+            const ps = document.querySelectorAll('body p');
+            console.log(ps)
+            ps.forEach(elp => {
+
+                if(elp.parentNode.nodeName === 'ARTICLE') {
+                    elp.classList.add('destaque')
+                } else {
+                    const novoTexto = `Fora - ${elp.innerText}`
+                    elp.innerText = novoTexto
+                }
+                
+            })
+            
+        </script>
+    </body>
+</html>
+

@@ -1,0 +1,24 @@
+<html>
+    <head>
+        <link rel="stylesheet" href="../css/estilo.css">
+    </head>
+    <body id="exercicio">
+        
+        <div>Elemento</div>
+        
+        <script>
+            const div = document.querySelector('div');
+            div.style.position = 'absolute'
+            
+            div.onmousemove = function(e) {
+                const item = e.target;
+                item.style.cursor = 'move'
+                console.log(item)
+                if(e.buttons) {
+                    item.style.top = e.clientY - (item.clientHeight/2);
+                    item.style.left = e.clientX - (item.clientWidth/2);
+                }
+            }
+        </script>
+    </body>
+</html>

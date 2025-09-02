@@ -1,0 +1,27 @@
+<html>
+    <head>
+        <link rel="stylesheet" href="../css/estilo.css">
+    </head>
+    <body id="exercicio">
+        
+        <main class="coluna">
+            <h1>Pesquisa no Google</h1>
+            <form name="google" action="https://www.google.com.br/search" class="coluna">
+                <!-- q=linux -->
+                
+                <input type="text" name="q" placeholder="Digite o termo para pesquisar">
+    
+                <!-- hl=pt-BR -->
+                <select name="hl" id="">
+                    <option value="pt_BR">Português Brasil</option>
+                    <option value="en-US">Inglês US</option>
+                </select>
+                <button>Pesquisar</button>
+            </form>
+        </main>
+        <script>
+           const campoConsulta = document.getElementsByName('q')[0]
+           campoConsulta.value = 'Apple Watch Ultra'
+        </script>
+    </body>
+</html>

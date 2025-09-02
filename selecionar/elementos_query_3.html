@@ -1,0 +1,34 @@
+<html>
+    <head>
+        <link rel="stylesheet" href="../css/estilo.css">
+    </head>
+    <body id="exercicio">
+        <main>
+            <section>
+                <p>Lista de Aprovados...</p>
+                <ul>
+                    <li>Ana</li>
+                    <li>Rafael</li>
+                    <li>Gustavo</li>
+                    <li>Pedro</li>
+                </ul>
+            </section>
+            <section>
+                <p>Lista de Reprovados...</p>
+                <ul>
+                    <li>Alex</li>
+                    <li>Carlos</li>
+                    <li>David</li>
+                </ul>
+            </section>
+        </main>
+        <script>
+            const primeiro = document.querySelectorAll('main > section li:nth-child(1)')
+            primeiro.forEach(no => console.log(no.textContent += ' <<<<'))
+
+            const itens = document.querySelectorAll('main > section li');
+            const ultimoItem = itens[itens.length -1]
+            
+        </script>
+    </body>
+</html>

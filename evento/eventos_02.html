@@ -1,0 +1,29 @@
+<html>
+    <head>
+        <link rel="stylesheet" href="../css/estilo.css">
+    </head>
+    <body id="exercicio">
+        
+        <div>
+            <a esperar="2" href="https://google.com.br">Google</a>
+        </div>
+        <div>
+            <a esperar="10" href="https://yahoo.com.br">Yahoo</a>
+        </div>
+        
+        <script>
+            function navegarEm5s(e) {
+                e.preventDefault();
+                const link = e.target;
+                const segundos = +link.getAttribute('esperar');
+                console.log(segundos)
+                setTimeout(() => {
+                    window.location.href = link.href
+                }, segundos)
+            }
+
+            const linkEsperar = document.querySelectorAll('a[esperar]')
+            linkEsperar.forEach(link => link.onclick = navegarEm5s)
+        </script>
+    </body>
+</html>

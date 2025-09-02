@@ -1,0 +1,58 @@
+<html>
+    <head>
+        <link rel="stylesheet" href="../css/estilo.css">
+        <style>
+            .principal {
+                display: flex;
+                height: 100vh;
+                width: 100vw;
+            }
+            .esquerda {
+                padding: 10px;
+                flex: 1;
+                background-color: darkgreen;
+            }
+            .direita {
+                padding: 10px;
+                flex: 1;
+                background-color: darkslateblue;
+            }
+        </style>
+    </head>
+    <body id="exercicio">
+        
+        <main class="principal">
+            <section class="esquerda" web-dropzone>
+                <div id="item-1" class="item">1</div>
+                <div id="item-2" class="item">2</div>
+                <div id="item-3" class="item">3</div>
+                <div id="item-4" class="item">4</div>
+            </section>
+            <section class="direita" web-dropzone>
+            </section>
+        </main>
+        
+        <script>
+            const items = document.querySelectorAll('[web-dropzone] .item')
+            items.forEach(item => {
+                item.draggable = true;
+                item.ondragstart = function(e) {
+                    e.dataTransfer.setData('item', e.target.id)
+                    console.log(e.target.id)
+                }
+            })
+
+            const dropZones = document.querySelectorAll('[web-dropzone]')
+            dropZones.forEach(dz => {
+
+                dz.ondragover = e => e.preventDefault()
+                dz.ondrop = function(e) {
+                    const itemId = e.dataTransfer.getData('item')
+                    const item = document.getElementById(itemId);
+                    console.log(item)
+                    dz.appendChild(item);
+                }
+            })
+        </script>
+    </body>
+</html>
